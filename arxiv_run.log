@@ -1,0 +1,67 @@
+================================================================
+DvM Four-Stage Validation — ogbn-arxiv (CSV format)
+================================================================
+Parsing node features (72MB)...
+  Done in 8s, shape=(169343, 128)
+Parsing labels...
+Parsing edges...
+Parsing splits...
+  ogbn-arxiv: 169,343 nodes, 128 dim, 2 edges, 40 classes
+  Splits: train=90,941 valid=29,799 test=48,603
+  Hyperbolic: λ∈[2.2, 2.2], μ=2.2
+
+================================================================
+STAGE 1: Optimization Efficiency & Convergence
+================================================================
+  Hyperbolic_T=4: loss 1.843→1.570, val=0.5473 (20s)
+  Hyperbolic_T=8: loss 1.839→1.567, val=0.5393 (27s)
+  Hyperbolic_T=16: loss 1.835→1.560, val=0.5359 (43s)
+  Euclidean_T=4: loss 1.840→1.552, val=0.5501 (18s)
+  Euclidean_T=8: loss 1.847→1.555, val=0.5437 (23s)
+
+================================================================
+STAGE 2: Geometric Properties (Riemannian vs Euclidean)
+================================================================
+  λ >   2: 169343 nodes (100.0%)
+  λ >   5:      0 nodes (0.0%)
+  λ >  10:      0 nodes (0.0%)
+  λ >  50:      0 nodes (0.0%)
+  λ > 100:      0 nodes (0.0%)
+  cos(∇_R,∇_E) = 1.000000  ‖∇_R‖/‖∇_E‖ = 1.0000
+
+================================================================
+STAGE 3: Robustness & Stability
+================================================================
+  Noise σ=0.00: cos=1.000000
+  Noise σ=0.01: cos=0.982389
+  Noise σ=0.05: cos=0.718804
+  Noise σ=0.10: cos=0.264691
+  DvM M=2: cos=1.000000 rel_err=0.7712
+  DvM M=4: cos=1.000000 rel_err=0.7176
+  DvM M=6: cos=1.000001 rel_err=0.6513
+  DvM M=8: cos=1.000001 rel_err=0.5695
+
+================================================================
+STAGE 4: Computational Scalability
+================================================================
+  bs= 128: val_acc=0.5378
+  bs= 256: val_acc=0.5349
+  bs= 512: val_acc=0.5421
+  bs=1024: val_acc=0.5487
+  bs=2048: val_acc=0.5494
+  T=  8: states=9 (100.0%)
+  T= 16: states=9 (52.9%)
+  T= 32: states=9 (27.3%)
+  T= 64: states=9 (13.8%)
+  T=128: states=9 (7.0%)
+  CI run 1: 0.5365
+  CI run 2: 0.5433
+  CI run 3: 0.5406
+  CI run 4: 0.5403
+  CI run 5: 0.5372
+  95% CI: 0.5396 ± 0.0024 (n=5)
+Traceback (most recent call last):
+  File "D:\spikergnn\DvM\run_arxiv_validation.py", line 252, in <module>
+    print(f"\n{'='*64}\nVALIDATION COMPLETE ({results['total_time']:.0f}s)\n{'='*64}")
+                                              ~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'total_time'
