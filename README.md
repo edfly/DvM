@@ -56,7 +56,6 @@ validate_ogbn_arxiv.py         # Alternative ogbn-arxiv validation
 train_gnn_dvm.py               # Standard GNN training with DvM
 train_gnn_dvm_all.py           # Multi-dataset GNN training
 generate_figures.py            # Plot generation for the paper
-实验方案.txt                    # Experimental plan (Chinese)
 ```
 
 ### Results
